@@ -10,6 +10,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server,
   },
   {
+    path: 'planner/**',
+    renderMode: RenderMode.Server,
+  },
+  {
     path: 'blog/**',
     renderMode: RenderMode.Server,
   },

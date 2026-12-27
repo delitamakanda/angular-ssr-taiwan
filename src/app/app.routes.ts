@@ -12,6 +12,13 @@ export const routes: Routes = [
       import('./features/destinations/destinations.routes').then((m) => m.DESTINATIONS_ROUTES),
   },
   {
+    path: 'planner',
+    loadComponent: () =>
+      import('./features/planner/pages/planner/planner-page.component').then(
+        (m) => m.PlannerPageComponent,
+      ),
+  },
+  {
     path: 'blog',
     loadChildren: () => import('./features/blog/blog.routes').then((m) => m.BLOG_ROUTES),
   },

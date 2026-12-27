@@ -14,6 +14,7 @@ function setup() {
       provideRouter([
         { path: 'home', component: DummyComponent },
         { path: 'blog', component: DummyComponent },
+        { path: 'planner', component: DummyComponent },
       ]),
     ],
   });
@@ -83,5 +84,10 @@ describe('HeaderComponent', () => {
     const current = el.querySelectorAll('nav a[aria-current="page"]');
     expect(current.length).toBe(1);
     expect(current[0].getAttribute('href')).toBe('/blog');
+  });
+
+  it('links to the planner page', () => {
+    const { el } = setup();
+    expect(el.querySelector('nav a[href="/planner"]')).not.toBeNull();
   });
 });

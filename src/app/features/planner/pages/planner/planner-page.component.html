@@ -1,0 +1,170 @@
+<section class="space-y-6">
+  <div class="space-y-2">
+    <h1 id="planner-title" tabindex="-1" class="text-3xl font-bold" i18n="@@planner.title">
+      Trip planner
+    </h1>
+    <p class="text-gray-700" i18n="@@planner.intro">
+      Organize your stay day by day. Your itinerary is saved on this device.
+    </p>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite">{{ announcement() }}</p>
+
+  @if (destinations.error()) {
+    <p class="rounded-md border border-red-200 bg-red-50 p-3 text-red-700" role="alert">
+      {{ destinations.error() }}
+    </p>
+  } @else if (destinations.loading()) {
+    <p role="status" i18n="@@planner.loading">Loading destinations...</p>
+  }
+
+  @if (itinerary.totalDestinations() === 0) {
+    <div class="rounded-2xl border border-dashed border-gray-400 bg-gray-50 p-6 space-y-3">
+      <p class="font-semibold" i18n="@@planner.empty.title">No destination in your itinerary</p>
+      <a
+        routerLink="/destinations"
+        class="inline-flex min-h-11 items-center text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        i18n="@@planner.empty.link"
+        >Browse destinations</a
+      >
+    </div>
+  }
+
+  <div class="flex flex-wrap items-center gap-3">
+    <button
+      type="button"
+      class="inline-flex min-h-11 items-center rounded-md bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:bg-gray-600"
+      [disabled]="!itinerary.canAddDay()"
+      (click)="addDay()"
+    >
+      <span i18n="@@planner.day.add">Add a day</span>
+    </button>
+    @if (!itinerary.canAddDay()) {
+      <p class="text-sm text-gray-700" i18n="@@planner.day.max">Maximum of 14 days reached.</p>
+    }
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    @for (day of days(); track day.index) {
+      <section class="space-y-3 rounded-2xl border bg-white p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-3">
+          <h2
+            [id]="'planner-day-' + day.index"
+            tabindex="-1"
+            class="text-xl font-semibold"
+            i18n="@@planner.day.title"
+          >
+            Day {{ day.number }}
+          </h2>
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center rounded-md border border-gray-400 px-3 text-sm text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:text-gray-600"
+            [disabled]="!itinerary.canRemoveDay()"
+            [attr.aria-label]="dayRemoveLabel(day)"
+            (click)="removeDay(day)"
+          >
+            <span aria-hidden="true" i18n="@@planner.day.remove">Remove</span>
+          </button>
+        </div>
+
+        @if (day.items.length) {
+          <ul class="space-y-3">
+            @for (item of day.items; track item.id; let first = $first; let last = $last) {
+              <li class="space-y-2 rounded-lg border border-gray-300 p-3">
+                @if (item.destination; as destination) {
+                  <a
+                    [routerLink]="['/destinations', destination.slug]"
+                    class="font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                    >{{ destination.name }}</a
+                  >
+                } @else if (item.status === 'unavailable') {
+                  <p class="font-medium text-gray-700" i18n="@@planner.item.unavailable">
+                    Unavailable destination
+                  </p>
+                } @else {
+                  <p class="font-medium text-gray-700">…</p>
+                }
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    [id]="'planner-' + day.index + '-' + item.id + '-up'"
+                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-400 px-3 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:text-gray-600"
+                    [disabled]="first"
+                    [attr.aria-label]="itemLabel('up', day, item)"
+                    (click)="move(day, item, -1)"
+                  >
+                    <span aria-hidden="true" i18n="@@planner.item.up">Up</span>
+                  </button>
+                  <button
+                    type="button"
+                    [id]="'planner-' + day.index + '-' + item.id + '-down'"
+                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-400 px-3 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:text-gray-600"
+                    [disabled]="last"
+                    [attr.aria-label]="itemLabel('down', day, item)"
+                    (click)="move(day, item, 1)"
+                  >
+                    <span aria-hidden="true" i18n="@@planner.item.down">Down</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="inline-flex min-h-11 items-center justify-center rounded-md border border-red-700 px-3 text-sm text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                    [attr.aria-label]="itemLabel('remove', day, item)"
+                    (click)="remove(day, item)"
+                  >
+                    <span aria-hidden="true" i18n="@@planner.item.remove">Remove</span>
+                  </button>
+                </div>
+
+                @if (days().length > 1) {
+                  <select
+                    [id]="'planner-' + day.index + '-' + item.id + '-move'"
+                    class="min-h-11 w-full rounded-md border border-gray-400 bg-white px-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                    [attr.aria-label]="itemLabel('moveTo', day, item)"
+                    (change)="moveToDay(day, item, $any($event.target).value)"
+                  >
+                    <option value="" i18n="@@planner.item.moveTo">Move to day…</option>
+                    @for (target of days(); track target.index) {
+                      @if (target.index !== day.index) {
+                        <option [value]="target.index" i18n="@@planner.day.option">
+                          Day {{ target.number }}
+                        </option>
+                      }
+                    }
+                  </select>
+                }
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="text-sm text-gray-700" i18n="@@planner.day.empty">
+            Nothing planned for this day.
+          </p>
+        }
+
+        @if (day.addable.length) {
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              #picker
+              class="min-h-11 min-w-0 flex-1 rounded-md border border-gray-400 bg-white px-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              [attr.aria-label]="pickerLabel(day)"
+            >
+              <option value="" i18n="@@planner.picker.placeholder">Choose a destination</option>
+              @for (destination of day.addable; track destination.id) {
+                <option [value]="destination.id">{{ destination.name }}</option>
+              }
+            </select>
+            <button
+              type="button"
+              class="inline-flex min-h-11 items-center rounded-md border border-blue-700 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              [attr.aria-label]="pickerAddLabel(day)"
+              (click)="addToDay(day, picker.value, picker)"
+            >
+              <span aria-hidden="true" i18n="@@planner.picker.add">Add</span>
+            </button>
+          </div>
+        }
+      </section>
+    }
+  </div>
+</section>
