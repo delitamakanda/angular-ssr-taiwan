@@ -16,32 +16,39 @@
           <context context-type="linenumber">3,5</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="header.lang.label" datatype="html">
-        <source>Language selection</source>
+      <trans-unit id="header.menu.close" datatype="html">
+        <source>Close menu</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/layout/language-switcher/language-switcher.component.html</context>
-          <context context-type="linenumber">1</context>
+          <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="header.menu.open" datatype="html">
+        <source>Open menu</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
+          <context context-type="linenumber">23,27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="header.nav.label" datatype="html">
         <source>Main navigation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">24,25</context>
+          <context context-type="linenumber">37,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2821179408673282599" datatype="html">
         <source>Home</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5582528645278437514" datatype="html">
         <source>Destinations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">54,55</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-list/destinations-list-page.component.html</context>
@@ -56,14 +63,14 @@
         <source>Articles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">29,30</context>
+          <context context-type="linenumber">62,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5177792457884864697" datatype="html">
         <source>Practical info</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">30,31</context>
+          <context context-type="linenumber">70,71</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/practical-info/layouts/practical-info-layout.component.html</context>
@@ -74,7 +81,28 @@
         <source>Contact</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">31,32</context>
+          <context context-type="linenumber">78,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="header.lang.label" datatype="html">
+        <source>Language selection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/language-switcher/language-switcher.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="header.lang.switchTo" datatype="html">
+        <source>Switch to <x id="label" equiv-text="label"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/language-switcher/language-switcher.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="header.skip" datatype="html">
+        <source>Skip to content</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/shell/app-shell.component.ts</context>
+          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2952534992798777503" datatype="html">
@@ -88,7 +116,7 @@
         <source>No slug provided</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/blog/pages/article-detail/article-detail-page.component.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3894950702316166331" datatype="html">
@@ -117,28 +145,28 @@
         <source>Latest Articles</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/blog/pages/article-list/article-list-page.component.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="seo.blog.description" datatype="html">
         <source>Discover the latest news articles from around the world.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/blog/pages/article-list/article-list-page.component.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="error.article.load" datatype="html">
         <source>Failed to fetch article. Please try again later.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/blog/state/article-detail.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="error.articles.load" datatype="html">
         <source>Failed to fetch articles. Please try again later.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/blog/state/article.store.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7658402240953727096" datatype="html">
@@ -310,60 +338,109 @@
         <source>Quick info</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">74,76</context>
+          <context context-type="linenumber">75,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2702200797962830082" datatype="html">
         <source>Region</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">78,79</context>
+          <context context-type="linenumber">79,80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5611592591303869712" datatype="html">
         <source>Status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">83,84</context>
+          <context context-type="linenumber">84,85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6049100693764429548" datatype="html">
         <source>Not to be missed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">86</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4209876069715263762" datatype="html">
         <source>Worth discovering</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2181154762165715522" datatype="html">
         <source>Gallery</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">94,95</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">105,107</context>
+          <context context-type="linenumber">182,184</context>
         </context-group>
       </trans-unit>
       <trans-unit id="575110751185327669" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 image} other {<x id="INTERPOLATION"/> images}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
-          <context context-type="linenumber">96</context>
+          <context context-type="linenumber">96,98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.title" datatype="html">
+        <source> Public transport </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">114,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.station" datatype="html">
+        <source>Nearest station</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.walking" datatype="html">
+        <source>Walking time</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">135,137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.minutes" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 minute} other {<x id="INTERPOLATION"/> minutes}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">140,142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.bus" datatype="html">
+        <source>Bus lines</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">150,151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.directions" datatype="html">
+        <source>View directions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">168,169</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.newTab" datatype="html">
+        <source>(opens in a new tab)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">170,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="error.destination.noSlug" datatype="html">
         <source>No destination slug provided</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8532795670976339000" datatype="html">
@@ -384,14 +461,14 @@
         <source>Discover Our Destinations</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-list/destinations-list-page.component.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="seo.destinations.description" datatype="html">
         <source>Our diverse range of destinations for you to explore</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/pages/destinations-list/destinations-list-page.component.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="error.destination.notFound" datatype="html">
@@ -405,14 +482,14 @@
         <source>Failed to load destination. Please try again later.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/state/destination-detail.store.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="error.destinations.load" datatype="html">
         <source>Failed to load destinations. Please try again later.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/destinations/state/destination.store.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4309667742346075441" datatype="html">
@@ -461,14 +538,14 @@
         <source>Taiwan Travel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/pages/home-page.component.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="seo.home.description" datatype="html">
         <source>Discover Taiwan with our travel blog, guides, and exclusive offers.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/pages/home-page.component.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2275328567992347600" datatype="html">
@@ -510,67 +587,28 @@
         <source>Practical Information about Taiwan</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/practical-info/layouts/practical-info-layout.component.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="seo.practicalInfo.description" datatype="html">
         <source>Learn about the history, culture, and customs of Taiwan, including its unique customs, festivals, and traditions.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/practical-info/layouts/practical-info-layout.component.ts</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3012906865384504293" datatype="html">
-        <source>Image</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/practical-info/pages/practical-info/practical-info-page.component.html</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/practical-info/pages/practical-info/practical-info-page.component.html</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="seo.practicalInfoPage.title" datatype="html">
         <source>Practical Info</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/practical-info/pages/practical-info/practical-info-page.component.ts</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="error.practicalInfo.load" datatype="html">
         <source>Failed to load practical information pages. Please try again later.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/practical-info/state/practical-info.store.ts</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="header.menu.open" datatype="html">
-        <source>Open menu</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">22</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="header.menu.close" datatype="html">
-        <source>Close menu</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
-          <context context-type="linenumber">20</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="header.skip" datatype="html">
-        <source>Skip to content</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/layout/shell/app-shell.component.ts</context>
-          <context context-type="linenumber">18</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="header.lang.switchTo" datatype="html">
-        <source>Switch to <x id="label" equiv-text="label"/></source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/layout/language-switcher/language-switcher.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
     </body>

@@ -13,6 +13,11 @@ export interface WpAcf {
   region?: string;
   featured?: boolean;
   gallery?: string[];
+  nearest_station_name?: string;
+  nearest_station_type?: string;
+  walking_minutes?: number | string;
+  bus_lines?: string[];
+  directions_url?: string;
 }
 
 export interface WpPost {

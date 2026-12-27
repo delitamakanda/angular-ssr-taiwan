@@ -406,6 +406,62 @@
           <context context-type="linenumber">96</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="destination.transit.title" datatype="html">
+        <source> Public transport </source>
+        <target state="translated">大眾運輸</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">114,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.station" datatype="html">
+        <source>Nearest station</source>
+        <target state="translated">最近車站</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.walking" datatype="html">
+        <source>Walking time</source>
+        <target state="translated">步行時間</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">135,137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.minutes" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 minute} other {<x id="INTERPOLATION"/> minutes}}</source>
+        <target state="translated">{VAR_PLURAL, plural, other {<x id="INTERPOLATION"/> 分鐘}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">140,142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.bus" datatype="html">
+        <source>Bus lines</source>
+        <target state="translated">公車路線</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">150,151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.directions" datatype="html">
+        <source>View directions</source>
+        <target state="translated">查看路線</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">168,169</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="destination.transit.newTab" datatype="html">
+        <source>(opens in a new tab)</source>
+        <target state="translated">（在新分頁開啟）</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/destinations/pages/destinations-detail/destinations-detail-page.component.html</context>
+          <context context-type="linenumber">170,172</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="error.destination.noSlug" datatype="html">
         <source>No destination slug provided</source>
         <target state="translated">未提供景點代稱</target>
