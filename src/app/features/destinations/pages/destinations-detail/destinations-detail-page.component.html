@@ -42,6 +42,8 @@
               {{ item.name }}
             </h1>
 
+            <app-favorite-button [slug]="item.slug" [name]="item.name" />
+
             @if (item.featured) {
               <span
                 class="rounded-full bg-black px-3 py-1 text-xs font-medium text-white"

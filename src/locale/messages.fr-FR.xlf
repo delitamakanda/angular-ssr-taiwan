@@ -650,6 +650,102 @@
           <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="header.nav.favorites" datatype="html">
+        <source>Favorites</source>
+        <target state="translated">Favoris</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
+          <context context-type="linenumber">71,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="header.nav.favorites.count" datatype="html">
+        <source>Favorites, <x id="count" equiv-text="count"/> destinations</source>
+        <target state="translated">Favoris, <x id="count" equiv-text="count"/> destinations</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/header/header-component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="header.nav.favorites.empty" datatype="html">
+        <source>Favorites</source>
+        <target state="translated">Favoris</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/header/header-component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="favorites.button.remove" datatype="html">
+        <source>Remove <x id="name" equiv-text="this.name()"/> from favorites</source>
+        <target state="translated">Retirer <x id="name" equiv-text="this.name()"/> des favoris</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/components/favorite-button/favorite-button.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="favorites.button.add" datatype="html">
+        <source>Add <x id="name" equiv-text="this.name()"/> to favorites</source>
+        <target state="translated">Ajouter <x id="name" equiv-text="this.name()"/> aux favoris</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/components/favorite-button/favorite-button.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="favorites.page.title" datatype="html">
+        <source>My favorites</source>
+        <target state="translated">Mes favoris</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/pages/favorites-page.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="favorites.page.intro" datatype="html">
+        <source> The destinations you saved to revisit later. </source>
+        <target state="translated">Les destinations que vous avez enregistrées pour y revenir plus tard.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/pages/favorites-page.component.html</context>
+          <context context-type="linenumber">5,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="favorites.page.loading" datatype="html">
+        <source>Loading...</source>
+        <target state="translated">Chargement...</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/pages/favorites-page.component.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="favorites.page.empty" datatype="html">
+        <source>You have no favorite destinations yet.</source>
+        <target state="translated">Vous n'avez pas encore de destination favorite.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/pages/favorites-page.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="favorites.page.browse" datatype="html">
+        <source>Browse destinations</source>
+        <target state="translated">Parcourir les destinations</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/pages/favorites-page.component.html</context>
+          <context context-type="linenumber">22,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="seo.favorites.title" datatype="html">
+        <source>My favorites</source>
+        <target state="translated">Mes favoris</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/pages/favorites-page.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="seo.favorites.description" datatype="html">
+        <source>The destinations you saved to revisit later</source>
+        <target state="translated">Les destinations enregistrées pour y revenir plus tard</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/favorites/pages/favorites-page.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

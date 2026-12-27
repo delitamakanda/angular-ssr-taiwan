@@ -23,6 +23,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'favorites',
+    loadComponent: () =>
+      import('./features/favorites/pages/favorites-page.component').then(
+        (m) => m.FavoritesPageComponent,
+      ),
+  },
+  {
     path: 'contact',
     loadComponent: () =>
       import('./features/contact/pages/contact-page.component').then((m) => m.ContactPageComponent),
