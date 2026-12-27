@@ -152,6 +152,11 @@
       },
       "featured_media": 1,
       "acf": {
+        "nearest_station_name": "Gare principale de Taipei",
+        "nearest_station_type": "MRT",
+        "walking_minutes": 5,
+        "bus_lines": ["262", "307", "672"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Taipei+Main+Station",
         "region": "north",
         "featured": true,
         "gallery": [
@@ -178,6 +183,11 @@
       },
       "featured_media": 2,
       "acf": {
+        "nearest_station_name": "Station Formosa Boulevard",
+        "nearest_station_type": "MRT",
+        "walking_minutes": 8,
+        "bus_lines": ["168", "248"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Formosa+Boulevard+Station+Kaohsiung",
         "region": "south",
         "featured": true,
         "gallery": [
@@ -204,6 +214,11 @@
       },
       "featured_media": 3,
       "acf": {
+        "nearest_station_name": "Gare de Hualien",
+        "nearest_station_type": "TRA",
+        "walking_minutes": 10,
+        "bus_lines": ["301"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Hualien+Station",
         "region": "east",
         "featured": false,
         "gallery": [
@@ -230,6 +245,11 @@
       },
       "featured_media": 4,
       "acf": {
+        "nearest_station_name": "Gare de Tainan",
+        "nearest_station_type": "TRA",
+        "walking_minutes": 12,
+        "bus_lines": ["2", "5", "88"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Tainan+Station",
         "region": "south",
         "featured": false,
         "gallery": [
@@ -387,6 +407,11 @@
       },
       "featured_media": 1,
       "acf": {
+        "nearest_station_name": "Taipei Main Station",
+        "nearest_station_type": "MRT",
+        "walking_minutes": 5,
+        "bus_lines": ["262", "307", "672"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Taipei+Main+Station",
         "region": "north",
         "featured": true,
         "gallery": [
@@ -413,6 +438,11 @@
       },
       "featured_media": 2,
       "acf": {
+        "nearest_station_name": "Formosa Boulevard Station",
+        "nearest_station_type": "MRT",
+        "walking_minutes": 8,
+        "bus_lines": ["168", "248"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Formosa+Boulevard+Station+Kaohsiung",
         "region": "south",
         "featured": true,
         "gallery": [
@@ -439,6 +469,11 @@
       },
       "featured_media": 3,
       "acf": {
+        "nearest_station_name": "Hualien Station",
+        "nearest_station_type": "TRA",
+        "walking_minutes": 10,
+        "bus_lines": ["301"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Hualien+Station",
         "region": "east",
         "featured": false,
         "gallery": [
@@ -465,6 +500,11 @@
       },
       "featured_media": 4,
       "acf": {
+        "nearest_station_name": "Tainan Station",
+        "nearest_station_type": "TRA",
+        "walking_minutes": 12,
+        "bus_lines": ["2", "5", "88"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Tainan+Station",
         "region": "south",
         "featured": false,
         "gallery": [
@@ -622,6 +662,11 @@
       },
       "featured_media": 1,
       "acf": {
+        "nearest_station_name": "台北車站",
+        "nearest_station_type": "MRT",
+        "walking_minutes": 5,
+        "bus_lines": ["262", "307", "672"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Taipei+Main+Station",
         "region": "north",
         "featured": true,
         "gallery": [
@@ -648,6 +693,11 @@
       },
       "featured_media": 2,
       "acf": {
+        "nearest_station_name": "美麗島站",
+        "nearest_station_type": "MRT",
+        "walking_minutes": 8,
+        "bus_lines": ["168", "248"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Formosa+Boulevard+Station+Kaohsiung",
         "region": "south",
         "featured": true,
         "gallery": [
@@ -674,6 +724,11 @@
       },
       "featured_media": 3,
       "acf": {
+        "nearest_station_name": "花蓮車站",
+        "nearest_station_type": "TRA",
+        "walking_minutes": 10,
+        "bus_lines": ["301"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Hualien+Station",
         "region": "east",
         "featured": false,
         "gallery": [
@@ -700,6 +755,11 @@
       },
       "featured_media": 4,
       "acf": {
+        "nearest_station_name": "臺南車站",
+        "nearest_station_type": "TRA",
+        "walking_minutes": 12,
+        "bus_lines": ["2", "5", "88"],
+        "directions_url": "https://www.google.com/maps/search/?api=1&query=Tainan+Station",
         "region": "south",
         "featured": false,
         "gallery": [
