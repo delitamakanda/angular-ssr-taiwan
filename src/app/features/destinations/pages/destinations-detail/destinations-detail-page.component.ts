@@ -5,11 +5,12 @@ import { StripHtmlPipe } from '../../../../shared/pipes/strip-html.pipe';
 import { SeoService } from '../../../../core/seo/seo.service';
 import { stripHtml } from '../../../../shared/utils/strip-html.util';
 import { NgOptimizedImage } from '@angular/common';
+import { AddToItineraryButton } from '@app/features/planner/components/add-to-itinerary-button/add-to-itinerary-button';
 import { LazyImageDirective } from '@app/shared/directives/lazy-image.directive';
 
 @Component({
   selector: 'app-destinations-detail-page',
-  imports: [RouterLink, StripHtmlPipe, NgOptimizedImage, LazyImageDirective],
+  imports: [RouterLink, StripHtmlPipe, NgOptimizedImage, LazyImageDirective, AddToItineraryButton],
   providers: [DestinationDetailStore],
   standalone: true,
   templateUrl: './destinations-detail-page.component.html',

@@ -650,6 +650,302 @@
           <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="header.nav.planner" datatype="html">
+        <source>Planner</source>
+        <target state="translated">行程規劃</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/layout/header/header-component.html</context>
+          <context context-type="linenumber">62,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.button.planned" datatype="html">
+        <source>Already in the itinerary</source>
+        <target state="translated">已在行程中</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/components/add-to-itinerary-button/add-to-itinerary-button.ts</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.button.add" datatype="html">
+        <source>Add to my itinerary</source>
+        <target state="translated">加入我的行程</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/components/add-to-itinerary-button/add-to-itinerary-button.ts</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.title" datatype="html">
+        <source> Trip planner </source>
+        <target state="translated">行程規劃</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.intro" datatype="html">
+        <source> Organize your stay day by day. Your itinerary is saved on this device. </source>
+        <target state="translated">逐日安排您的旅程。行程會儲存在此裝置上。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">7,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.loading" datatype="html">
+        <source>Loading destinations...</source>
+        <target state="translated">正在載入景點…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">18,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.empty.title" datatype="html">
+        <source>No destination in your itinerary</source>
+        <target state="translated">您的行程中尚無景點</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">23,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.empty.link" datatype="html">
+        <source>Browse destinations</source>
+        <target state="translated">瀏覽景點</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">28,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.day.add" datatype="html">
+        <source>Add a day</source>
+        <target state="translated">新增一天</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.day.max" datatype="html">
+        <source>Maximum of 14 days reached.</source>
+        <target state="translated">已達最多 14 天。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">43,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.day.title" datatype="html">
+        <source> Day <x id="INTERPOLATION" equiv-text="{{ day.number }}"/> </source>
+        <target state="translated">第 <x id="INTERPOLATION" equiv-text="{{ day.number }}"/> 天</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.day.remove" datatype="html">
+        <source>Remove</source>
+        <target state="translated">刪除</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">66,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.unavailable" datatype="html">
+        <source> Unavailable destination </source>
+        <target state="translated">景點已無法使用</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">82,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.up" datatype="html">
+        <source>Up</source>
+        <target state="translated">上移</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">97,98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.down" datatype="html">
+        <source>Down</source>
+        <target state="translated">下移</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">107,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.remove" datatype="html">
+        <source>Remove</source>
+        <target state="translated">移除</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">115,116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.moveTo" datatype="html">
+        <source>Move to day…</source>
+        <target state="translated">移至第…天</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">126,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.day.option" datatype="html">
+        <source> Day <x id="INTERPOLATION" equiv-text="{{ target.number }}"/> </source>
+        <target state="translated">第 <x id="INTERPOLATION" equiv-text="{{ target.number }}"/> 天</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">130,131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.day.empty" datatype="html">
+        <source> Nothing planned for this day. </source>
+        <target state="translated">這一天尚無安排。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">141,143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.picker.placeholder" datatype="html">
+        <source>Choose a destination</source>
+        <target state="translated">選擇景點</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">152,153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.picker.add" datatype="html">
+        <source>Add</source>
+        <target state="translated">加入</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.html</context>
+          <context context-type="linenumber">163,165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="seo.planner.title" datatype="html">
+        <source>Trip planner</source>
+        <target state="translated">行程規劃</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="seo.planner.description" datatype="html">
+        <source>Plan your stay in Taiwan day by day and keep your itinerary on this device.</source>
+        <target state="translated">逐日規劃您的台灣之旅，並將行程保存在此裝置上。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.announce.dayAdded" datatype="html">
+        <source>Day <x id="DAY" equiv-text="number"/> added.</source>
+        <target state="translated">已新增第 <x id="DAY" equiv-text="number"/> 天。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.announce.dayRemoved" datatype="html">
+        <source>Day <x id="DAY" equiv-text="day.number"/> removed.</source>
+        <target state="translated">已刪除第 <x id="DAY" equiv-text="day.number"/> 天。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.announce.added" datatype="html">
+        <source><x id="NAME" equiv-text="destination.name"/> added to day <x id="DAY" equiv-text="day.number"/>.</source>
+        <target state="translated">已將 <x id="NAME" equiv-text="destination.name"/> 加入第 <x id="DAY" equiv-text="day.number"/> 天。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.announce.removed" datatype="html">
+        <source><x id="NAME" equiv-text="this.label(item)"/> removed from day <x id="DAY" equiv-text="day.number"/>.</source>
+        <target state="translated">已將 <x id="NAME" equiv-text="this.label(item)"/> 從第 <x id="DAY" equiv-text="day.number"/> 天移除。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.announce.moved" datatype="html">
+        <source><x id="NAME" equiv-text="this.label(item)"/> is now number <x id="POSITION" equiv-text="position"/> of day <x id="DAY" equiv-text="day.number"/>.</source>
+        <target state="translated"><x id="NAME" equiv-text="this.label(item)"/> 現在是第 <x id="DAY" equiv-text="day.number"/> 天的第 <x id="POSITION" equiv-text="position"/> 個。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.announce.movedToDay" datatype="html">
+        <source><x id="NAME" equiv-text="this.label(item)"/> moved to day <x id="DAY" equiv-text="target + 1"/>.</source>
+        <target state="translated">已將 <x id="NAME" equiv-text="this.label(item)"/> 移至第 <x id="DAY" equiv-text="target + 1"/> 天。</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.day.remove.label" datatype="html">
+        <source>Remove day <x id="DAY" equiv-text="day.number"/></source>
+        <target state="translated">刪除第 <x id="DAY" equiv-text="day.number"/> 天</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.picker.label" datatype="html">
+        <source>Destination to add to day <x id="DAY" equiv-text="day.number"/></source>
+        <target state="translated">要加入第 <x id="DAY" equiv-text="day.number"/> 天的景點</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.picker.add.label" datatype="html">
+        <source>Add to day <x id="DAY" equiv-text="day.number"/></source>
+        <target state="translated">加入第 <x id="DAY" equiv-text="day.number"/> 天</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.up.label" datatype="html">
+        <source>Move <x id="NAME" equiv-text="name"/> up</source>
+        <target state="translated">將 <x id="NAME" equiv-text="name"/> 上移</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">152</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.down.label" datatype="html">
+        <source>Move <x id="NAME" equiv-text="name"/> down</source>
+        <target state="translated">將 <x id="NAME" equiv-text="name"/> 下移</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.remove.label" datatype="html">
+        <source>Remove <x id="NAME" equiv-text="name"/> from day <x id="DAY" equiv-text="day.number"/></source>
+        <target state="translated">將 <x id="NAME" equiv-text="name"/> 從第 <x id="DAY" equiv-text="day.number"/> 天移除</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.moveTo.label" datatype="html">
+        <source>Move <x id="NAME" equiv-text="name"/> to day…</source>
+        <target state="translated">將 <x id="NAME" equiv-text="name"/> 移至第…天</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">158</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="planner.item.unknown" datatype="html">
+        <source>Unavailable destination</source>
+        <target state="translated">景點已無法使用</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/planner/pages/planner/planner-page.component.ts</context>
+          <context context-type="linenumber">163</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
