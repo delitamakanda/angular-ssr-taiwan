@@ -2,6 +2,7 @@ import { Component, LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { describe, expect, it } from 'vitest';
+import { FavoritesStore } from '@app/features/favorites/state/favorites.store';
 import { HeaderComponent } from './header-component';
 
 @Component({ template: '' })
@@ -83,5 +84,16 @@ describe('HeaderComponent', () => {
     const current = el.querySelectorAll('nav a[aria-current="page"]');
     expect(current.length).toBe(1);
     expect(current[0].getAttribute('href')).toBe('/blog');
+  });
+
+  it('links to favorites and shows the favorites count', () => {
+    const { fixture, el } = setup();
+    const link = el.querySelector('nav a[href="/favorites"]') as HTMLAnchorElement;
+    expect(link).not.toBeNull();
+    expect(link.getAttribute('aria-label')).toBe('Favorites');
+    TestBed.inject(FavoritesStore).add('taipei');
+    fixture.detectChanges();
+    expect(link.textContent).toContain('1');
+    expect(link.getAttribute('aria-label')).toContain('1');
   });
 });

@@ -1,0 +1,32 @@
+<section class="space-y-6">
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold" i18n="@@favorites.page.title">My favorites</h1>
+    <p class="text-gray-600" i18n="@@favorites.page.intro">
+      The destinations you saved to revisit later.
+    </p>
+  </div>
+
+  @if (store.loading()) {
+    <p role="status" i18n="@@favorites.page.loading">Loading...</p>
+  } @else if (store.error()) {
+    <p role="alert" class="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-700">
+      {{ store.error() }}
+    </p>
+  } @else if (!items().length) {
+    <div class="space-y-3">
+      <p i18n="@@favorites.page.empty">You have no favorite destinations yet.</p>
+      <a
+        routerLink="/destinations"
+        class="inline-flex min-h-11 items-center text-blue-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        i18n="@@favorites.page.browse"
+        >Browse destinations</a
+      >
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      @for (item of items(); track item.slug) {
+        <app-destination-card [destination]="item" />
+      }
+    </div>
+  }
+</section>

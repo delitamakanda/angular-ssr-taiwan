@@ -5,11 +5,12 @@ import { StripHtmlPipe } from '../../../../shared/pipes/strip-html.pipe';
 import { SeoService } from '../../../../core/seo/seo.service';
 import { stripHtml } from '../../../../shared/utils/strip-html.util';
 import { NgOptimizedImage } from '@angular/common';
+import { FavoriteButton } from '@app/features/favorites/components/favorite-button/favorite-button';
 import { LazyImageDirective } from '@app/shared/directives/lazy-image.directive';
 
 @Component({
   selector: 'app-destinations-detail-page',
-  imports: [RouterLink, StripHtmlPipe, NgOptimizedImage, LazyImageDirective],
+  imports: [RouterLink, StripHtmlPipe, NgOptimizedImage, LazyImageDirective, FavoriteButton],
   providers: [DestinationDetailStore],
   standalone: true,
   templateUrl: './destinations-detail-page.component.html',

@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  computed,
   inject,
   signal,
   viewChild,
@@ -10,6 +11,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { SITE_CONFIG } from '@app/core/config/site.config';
+import { FavoritesStore } from '@app/features/favorites/state/favorites.store';
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher.component';
 
 @Component({
@@ -23,6 +25,13 @@ import { LanguageSwitcherComponent } from '../language-switcher/language-switche
 export class HeaderComponent {
   readonly siteName = SITE_CONFIG.site_name;
   readonly menuOpen = signal(false);
+  readonly favorites = inject(FavoritesStore);
+  readonly favoritesLabel = computed(() => {
+    const count = this.favorites.count();
+    return count > 0
+      ? $localize`:@@header.nav.favorites.count:Favorites, ${count}:count: destinations`
+      : $localize`:@@header.nav.favorites.empty:Favorites`;
+  });
 
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 
