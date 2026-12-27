@@ -8,7 +8,7 @@ import {
 } from '../models/itinerary.model';
 import { ItineraryStorageService } from '../services/itinerary-storage.service';
 
-const emptyDays = (): ItineraryDay[] => [{ destinationIds: [] }];
+const emptyDays = (): ItineraryDay[] => [{ destinationSlugs: [] }];
 
 @Injectable({ providedIn: 'root' })
 export class ItineraryStore {
@@ -19,9 +19,11 @@ export class ItineraryStore {
   private readonly restored = signal(false);
 
   readonly totalDestinations = computed(() =>
-    this.days().reduce((total, day) => total + day.destinationIds.length, 0),
+    this.days().reduce((total, day) => total + day.destinationSlugs.length, 0),
   );
-  readonly plannedIds = computed(() => new Set(this.days().flatMap((day) => day.destinationIds)));
+  readonly plannedSlugs = computed(
+    () => new Set(this.days().flatMap((day) => day.destinationSlugs)),
+  );
   readonly canAddDay = computed(() => this.days().length < MAX_DAYS);
   readonly canRemoveDay = computed(() => this.days().length > MIN_DAYS);
 
@@ -43,13 +45,13 @@ export class ItineraryStore {
     this.restored.set(true);
   }
 
-  isPlanned(id: number): boolean {
-    return this.plannedIds().has(id);
+  isPlanned(slug: string): boolean {
+    return this.plannedSlugs().has(slug);
   }
 
   addDay(): boolean {
     if (!this.canAddDay()) return false;
-    this.days.update((days) => [...days, { destinationIds: [] }]);
+    this.days.update((days) => [...days, { destinationSlugs: [] }]);
     return true;
   }
 
@@ -60,53 +62,59 @@ export class ItineraryStore {
   }
 
   /** Adds to `dayIndex` (default: last day). Returns false if the day has it already. */
-  addDestination(id: number, dayIndex: number = this.days().length - 1): boolean {
+  addDestination(slug: string, dayIndex: number = this.days().length - 1): boolean {
     const day = this.days()[dayIndex];
-    if (!day || day.destinationIds.includes(id)) return false;
-    this.updateDay(dayIndex, [...day.destinationIds, id]);
+    if (!day || day.destinationSlugs.includes(slug)) return false;
+    this.updateDay(dayIndex, [...day.destinationSlugs, slug]);
     return true;
   }
 
-  removeDestination(dayIndex: number, id: number): boolean {
+  removeDestination(dayIndex: number, slug: string): boolean {
     const day = this.days()[dayIndex];
-    if (!day?.destinationIds.includes(id)) return false;
+    if (!day?.destinationSlugs.includes(slug)) return false;
     this.updateDay(
       dayIndex,
-      day.destinationIds.filter((value) => value !== id),
+      day.destinationSlugs.filter((value) => value !== slug),
     );
     return true;
   }
 
   /** Moves one step up (-1) or down (+1). Returns false at the edges. */
-  moveWithinDay(dayIndex: number, id: number, direction: -1 | 1): boolean {
-    const ids = this.days()[dayIndex]?.destinationIds;
-    const from = ids?.indexOf(id) ?? -1;
+  moveWithinDay(dayIndex: number, slug: string, direction: -1 | 1): boolean {
+    const slugs = this.days()[dayIndex]?.destinationSlugs;
+    const from = slugs?.indexOf(slug) ?? -1;
     const to = from + direction;
-    if (!ids || from < 0 || to < 0 || to >= ids.length) return false;
-    const next = [...ids];
+    if (!slugs || from < 0 || to < 0 || to >= slugs.length) return false;
+    const next = [...slugs];
     [next[from], next[to]] = [next[to], next[from]];
     this.updateDay(dayIndex, next);
     return true;
   }
 
   /** Moves to the end of another day. Returns false if it is already there. */
-  moveToDay(fromDay: number, id: number, toDay: number): boolean {
+  moveToDay(fromDay: number, slug: string, toDay: number): boolean {
     const days = this.days();
     const source = days[fromDay];
     const target = days[toDay];
     if (!source || !target || fromDay === toDay) return false;
-    if (!source.destinationIds.includes(id) || target.destinationIds.includes(id)) return false;
+    if (!source.destinationSlugs.includes(slug) || target.destinationSlugs.includes(slug)) {
+      return false;
+    }
     this.days.set(
       days.map((day, i) => {
-        if (i === fromDay) return { destinationIds: day.destinationIds.filter((v) => v !== id) };
-        if (i === toDay) return { destinationIds: [...day.destinationIds, id] };
+        if (i === fromDay) {
+          return { destinationSlugs: day.destinationSlugs.filter((v) => v !== slug) };
+        }
+        if (i === toDay) return { destinationSlugs: [...day.destinationSlugs, slug] };
         return day;
       }),
     );
     return true;
   }
 
-  private updateDay(dayIndex: number, destinationIds: number[]): void {
-    this.days.update((days) => days.map((day, i) => (i === dayIndex ? { destinationIds } : day)));
+  private updateDay(dayIndex: number, destinationSlugs: string[]): void {
+    this.days.update((days) =>
+      days.map((day, i) => (i === dayIndex ? { destinationSlugs } : day)),
+    );
   }
 }

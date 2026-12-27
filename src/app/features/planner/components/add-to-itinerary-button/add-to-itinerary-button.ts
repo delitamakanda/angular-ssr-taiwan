@@ -25,14 +25,14 @@ import { ItineraryStore } from '../../state/itinerary.store';
 export class AddToItineraryButton {
   private readonly itinerary = inject(ItineraryStore);
 
-  readonly destinationId = input.required<number>();
+  readonly destinationSlug = input.required<string>();
   readonly name = input.required<string>();
 
-  protected readonly planned = computed(() => this.itinerary.isPlanned(this.destinationId()));
+  protected readonly planned = computed(() => this.itinerary.isPlanned(this.destinationSlug()));
 
   protected add(): void {
     if (!this.planned()) {
-      this.itinerary.addDestination(this.destinationId());
+      this.itinerary.addDestination(this.destinationSlug());
     }
   }
 }

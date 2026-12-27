@@ -3,7 +3,7 @@ export const MIN_DAYS = 1;
 export const MAX_DAYS = 14;
 
 export interface ItineraryDay {
-  destinationIds: number[];
+  destinationSlugs: string[];
 }
 
 export interface Itinerary {

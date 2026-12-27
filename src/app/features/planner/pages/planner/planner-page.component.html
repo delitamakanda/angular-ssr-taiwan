@@ -69,7 +69,7 @@
 
         @if (day.items.length) {
           <ul class="space-y-3">
-            @for (item of day.items; track item.id; let first = $first; let last = $last) {
+            @for (item of day.items; track item.slug; let first = $first; let last = $last) {
               <li class="space-y-2 rounded-lg border border-gray-300 p-3">
                 @if (item.destination; as destination) {
                   <a
@@ -88,7 +88,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    [id]="'planner-' + day.index + '-' + item.id + '-up'"
+                    [id]="'planner-' + day.index + '-' + item.slug + '-up'"
                     class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-400 px-3 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:text-gray-600"
                     [disabled]="first"
                     [attr.aria-label]="itemLabel('up', day, item)"
@@ -98,7 +98,7 @@
                   </button>
                   <button
                     type="button"
-                    [id]="'planner-' + day.index + '-' + item.id + '-down'"
+                    [id]="'planner-' + day.index + '-' + item.slug + '-down'"
                     class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-gray-400 px-3 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:text-gray-600"
                     [disabled]="last"
                     [attr.aria-label]="itemLabel('down', day, item)"
@@ -118,7 +118,7 @@
 
                 @if (days().length > 1) {
                   <select
-                    [id]="'planner-' + day.index + '-' + item.id + '-move'"
+                    [id]="'planner-' + day.index + '-' + item.slug + '-move'"
                     class="min-h-11 w-full rounded-md border border-gray-400 bg-white px-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                     [attr.aria-label]="itemLabel('moveTo', day, item)"
                     (change)="moveToDay(day, item, $any($event.target).value)"
@@ -150,8 +150,8 @@
               [attr.aria-label]="pickerLabel(day)"
             >
               <option value="" i18n="@@planner.picker.placeholder">Choose a destination</option>
-              @for (destination of day.addable; track destination.id) {
-                <option [value]="destination.id">{{ destination.name }}</option>
+              @for (destination of day.addable; track destination.slug) {
+                <option [value]="destination.slug">{{ destination.name }}</option>
               }
             </select>
             <button

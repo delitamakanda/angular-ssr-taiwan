@@ -15,7 +15,7 @@ import { SeoService } from '@app/core/seo/seo.service';
 import { ItineraryStore } from '../../state/itinerary.store';
 
 interface PlannerItem {
-  id: number;
+  slug: string;
   destination: Destination | undefined;
   /** `pending`: destinations not loaded yet; `unavailable`: loaded but no longer in the API. */
   status: 'ready' | 'pending' | 'unavailable';
@@ -46,17 +46,17 @@ export class PlannerPageComponent {
 
   protected readonly days = computed<PlannerDay[]>(() => {
     const catalog = this.destinations.items();
-    const byId = new Map(catalog.map((destination) => [destination.id, destination]));
+    const bySlug = new Map(catalog.map((destination) => [destination.slug, destination]));
     const loaded = catalog.length > 0;
     return this.itinerary.days().map((day, index) => ({
       index,
       number: index + 1,
-      items: day.destinationIds.map((id) => {
-        const destination = byId.get(id);
+      items: day.destinationSlugs.map((slug) => {
+        const destination = bySlug.get(slug);
         const status = destination ? 'ready' : loaded ? 'unavailable' : 'pending';
-        return { id, destination, status };
+        return { slug, destination, status };
       }),
-      addable: catalog.filter((destination) => !day.destinationIds.includes(destination.id)),
+      addable: catalog.filter((destination) => !day.destinationSlugs.includes(destination.slug)),
     }));
   });
 
@@ -89,9 +89,9 @@ export class PlannerPageComponent {
   }
 
   protected addToDay(day: PlannerDay, value: string, select: HTMLSelectElement): void {
-    const id = Number(value);
-    const destination = day.addable.find((item) => item.id === id);
-    if (!destination || !this.itinerary.addDestination(id, day.index)) return;
+    const slug = value;
+    const destination = day.addable.find((item) => item.slug === slug);
+    if (!destination || !this.itinerary.addDestination(slug, day.index)) return;
     select.value = '';
     this.announcement.set(
       $localize`:@@planner.announce.added:${destination.name}:NAME: added to day ${day.number}:DAY:.`,
@@ -99,7 +99,7 @@ export class PlannerPageComponent {
   }
 
   protected remove(day: PlannerDay, item: PlannerItem): void {
-    if (!this.itinerary.removeDestination(day.index, item.id)) return;
+    if (!this.itinerary.removeDestination(day.index, item.slug)) return;
     this.announcement.set(
       $localize`:@@planner.announce.removed:${this.label(item)}:NAME: removed from day ${day.number}:DAY:.`,
     );
@@ -107,26 +107,26 @@ export class PlannerPageComponent {
   }
 
   protected move(day: PlannerDay, item: PlannerItem, direction: -1 | 1): void {
-    if (!this.itinerary.moveWithinDay(day.index, item.id, direction)) return;
-    const position = day.items.findIndex((i) => i.id === item.id) + direction + 1;
+    if (!this.itinerary.moveWithinDay(day.index, item.slug, direction)) return;
+    const position = day.items.findIndex((i) => i.slug === item.slug) + direction + 1;
     this.announcement.set(
       $localize`:@@planner.announce.moved:${this.label(item)}:NAME: is now number ${position}:POSITION: of day ${day.number}:DAY:.`,
     );
     // Reordering moves the DOM node, which drops the focus: restore it.
-    this.focus(`planner-${day.index}-${item.id}-${direction === -1 ? 'up' : 'down'}`, [
-      `planner-${day.index}-${item.id}-${direction === -1 ? 'down' : 'up'}`,
+    this.focus(`planner-${day.index}-${item.slug}-${direction === -1 ? 'up' : 'down'}`, [
+      `planner-${day.index}-${item.slug}-${direction === -1 ? 'down' : 'up'}`,
     ]);
   }
 
   protected moveToDay(day: PlannerDay, item: PlannerItem, value: string): void {
     const target = Number(value);
-    if (value === '' || !this.itinerary.moveToDay(day.index, item.id, target)) {
+    if (value === '' || !this.itinerary.moveToDay(day.index, item.slug, target)) {
       return;
     }
     this.announcement.set(
       $localize`:@@planner.announce.movedToDay:${this.label(item)}:NAME: moved to day ${target + 1}:DAY:.`,
     );
-    this.focus(`planner-${target}-${item.id}-move`);
+    this.focus(`planner-${target}-${item.slug}-move`);
   }
 
   protected dayRemoveLabel(day: PlannerDay): string {

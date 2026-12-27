@@ -16,7 +16,7 @@ describe('ItineraryStorageService', () => {
     const service = setup();
     const itinerary = {
       version: 1 as const,
-      days: [{ destinationIds: [1, 2] }, { destinationIds: [] }],
+      days: [{ destinationSlugs: ['taipei', 'jiufen'] }, { destinationSlugs: [] }],
     };
     service.save(itinerary);
     expect(JSON.parse(localStorage.getItem(ITINERARY_STORAGE_KEY)!)).toEqual(itinerary);
@@ -29,22 +29,27 @@ describe('ItineraryStorageService', () => {
 
   it.each([
     ['invalid JSON', '{nope'],
-    ['unknown version', JSON.stringify({ version: 2, days: [{ destinationIds: [] }] })],
+    ['unknown version', JSON.stringify({ version: 2, days: [{ destinationSlugs: [] }] })],
     ['no days', JSON.stringify({ version: 1, days: [] })],
-    ['too many days', JSON.stringify({ version: 1, days: Array(15).fill({ destinationIds: [] }) })],
-    ['bad ids', JSON.stringify({ version: 1, days: [{ destinationIds: ['a'] }] })],
+    [
+      'too many days',
+      JSON.stringify({ version: 1, days: Array(15).fill({ destinationSlugs: [] }) }),
+    ],
+    ['legacy numeric ids', JSON.stringify({ version: 1, days: [{ destinationIds: [1] }] })],
+    ['numeric slugs', JSON.stringify({ version: 1, days: [{ destinationSlugs: [15] }] })],
+    ['empty slug', JSON.stringify({ version: 1, days: [{ destinationSlugs: [''] }] })],
     ['null', 'null'],
   ])('ignores %s', (_label, raw) => {
     localStorage.setItem(ITINERARY_STORAGE_KEY, raw);
     expect(setup().load()).toBeNull();
   });
 
-  it('drops duplicated ids within a day', () => {
+  it('drops duplicated slugs within a day', () => {
     localStorage.setItem(
       ITINERARY_STORAGE_KEY,
-      JSON.stringify({ version: 1, days: [{ destinationIds: [1, 1, 2] }] }),
+      JSON.stringify({ version: 1, days: [{ destinationSlugs: ['a', 'a', 'b'] }] }),
     );
-    expect(setup().load()?.days[0].destinationIds).toEqual([1, 2]);
+    expect(setup().load()?.days[0].destinationSlugs).toEqual(['a', 'b']);
   });
 
   it('swallows storage errors', () => {
@@ -55,7 +60,7 @@ describe('ItineraryStorageService', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('denied');
     });
-    expect(() => service.save({ version: 1, days: [{ destinationIds: [] }] })).not.toThrow();
+    expect(() => service.save({ version: 1, days: [{ destinationSlugs: [] }] })).not.toThrow();
     expect(service.load()).toBeNull();
   });
 
@@ -63,7 +68,7 @@ describe('ItineraryStorageService', () => {
     const setItem = vi.spyOn(Storage.prototype, 'setItem');
     const getItem = vi.spyOn(Storage.prototype, 'getItem');
     const service = setup('server');
-    service.save({ version: 1, days: [{ destinationIds: [] }] });
+    service.save({ version: 1, days: [{ destinationSlugs: [] }] });
     expect(service.load()).toBeNull();
     expect(setItem).not.toHaveBeenCalled();
     expect(getItem).not.toHaveBeenCalled();

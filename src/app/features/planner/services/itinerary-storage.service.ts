@@ -50,9 +50,11 @@ function parseItinerary(value: unknown): Itinerary | null {
 
   const parsedDays: Itinerary['days'] = [];
   for (const day of days) {
-    const ids = (day as { destinationIds?: unknown } | null)?.destinationIds;
-    if (!Array.isArray(ids) || !ids.every((id) => Number.isInteger(id))) return null;
-    parsedDays.push({ destinationIds: [...new Set(ids as number[])] });
+    const slugs = (day as { destinationSlugs?: unknown } | null)?.destinationSlugs;
+    if (!Array.isArray(slugs) || !slugs.every((s) => typeof s === 'string' && s.length > 0)) {
+      return null;
+    }
+    parsedDays.push({ destinationSlugs: [...new Set(slugs as string[])] });
   }
   return { version: ITINERARY_VERSION, days: parsedDays };
 }
